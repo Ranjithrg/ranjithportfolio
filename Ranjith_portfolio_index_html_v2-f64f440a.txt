@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranjith R G | IT Professional</title>
+<style>
+/* Theme colors */
+:root{--bg:#070b1a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#e8ecf8;--muted:#9aa6c7;--a:#7c5cff;--b:#22d3ee;--c:#ff5ca8;--grad:linear-gradient(135deg,#7c5cff,#22d3ee)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+/* Glowing background blobs */
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1}
+.b1{width:480px;height:480px;background:var(--a);top:-120px;left:-120px}
+.b2{width:420px;height:420px;background:var(--b);top:30%;right:-140px}
+.b3{width:380px;height:380px;background:var(--c);bottom:-120px;left:20%;opacity:.22}
+/* Navigation */
+nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;justify-content:center;padding:.9rem 1rem;background:rgba(7,11,26,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav a{font-size:.88rem;color:var(--muted);transition:.2s}
+nav a:hover{color:var(--b)}
+/* Hero */
+.hero{text-align:center;padding:6rem 1.2rem 4rem;max-width:900px;margin:0 auto}
+.hello{display:inline-block;padding:.35rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--b);font-size:.85rem;margin-bottom:1.4rem}
+.hero h1{font-size:clamp(2.8rem,10vw,5.6rem);line-height:1.05;font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,#fff,#b9a8ff 40%,#22d3ee 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin-top:1rem;font-size:clamp(1.05rem,3vw,1.4rem);color:var(--muted)}
+.cta{margin-top:2rem;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:.8rem 1.5rem;border-radius:12px;font-weight:600;border:1px solid var(--line);background:var(--card);transition:.25s}
+.btn.main{background:var(--grad);border:0;color:#06101f;box-shadow:0 8px 30px rgba(124,92,255,.45)}
+.btn:hover{transform:translateY(-3px)}
+/* Stats */
+.stats{max-width:900px;margin:0 auto 1rem;padding:0 1.2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
+.stat{text-align:center;padding:1.3rem 1rem;border-radius:18px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:2.2rem;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.85rem;color:var(--muted)}
+/* Sections */
+main{max-width:900px;margin:0 auto;padding:0 1.2rem 3rem}
+section{margin-top:4rem}
+h2{font-size:1.9rem;margin-bottom:1.4rem;letter-spacing:-.01em}
+h2 small{display:block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--b);margin-bottom:.2rem}
+.card{padding:1.5rem;border-radius:18px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(8px);margin-bottom:1rem;transition:.25s}
+.card:hover{border-color:rgba(124,92,255,.6);transform:translateY(-3px)}
+.card h3{font-size:1.15rem}
+.meta{color:var(--b);font-size:.88rem;margin:.2rem 0 .6rem}
+ul{padding-left:1.2rem;color:#cfd6ee}
+li{margin:.4rem 0}
+li::marker{color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.grid .card{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
+.tag{padding:.25rem .8rem;border-radius:999px;font-size:.85rem;background:rgba(124,92,255,.16);border:1px solid rgba(124,92,255,.4)}
+.badge{display:inline-block;margin-left:.4rem;padding:.1rem .6rem;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--c);color:#1a0612}
+/* Timeline for experience */
+.timeline{border-left:2px solid;border-image:linear-gradient(var(--a),var(--b)) 1;padding-left:1.4rem;margin-left:.4rem}
+.timeline .card{position:relative}
+.timeline .card::before{content:"";position:absolute;left:-2.05rem;top:1.7rem;width:14px;height:14px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px var(--bg),0 0 14px var(--b)}
+/* Contact */
+.contact{text-align:center;padding:2.5rem 1.2rem;border-radius:24px;background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(34,211,238,.15));border:1px solid var(--line)}
+.contact .cta{margin-top:1.2rem}
+footer{text-align:center;color:var(--muted);padding:2rem;font-size:.85rem}
+@media(max-width:520px){.hero{padding-top:3.5rem}.timeline{padding-left:1rem}.timeline .card::before{left:-1.67rem}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<!-- Navigation -->
+<nav>
+<a href="#summary">Summary</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+<span class="hello">Backup Administration &bull; Data Analysis &bull; Power BI</span>
+<h1>Ranjith R G</h1>
+<p class="role">Entry-level IT Professional</p>
+<div class="cta">
+<a class="btn main" href="#contact">Get in touch</a>
+<a class="btn" href="#projects">See projects</a>
+</div>
+</header>
+
+<!-- Numbers taken from the resume -->
+<div class="stats">
+<div class="stat"><b>1+</b><span>Year of experience</span></div>
+<div class="stat"><b>50+</b><span>Enterprise client environments</span></div>
+<div class="stat"><b>15+</b><span>Failure incidents investigated weekly</span></div>
+<div class="stat"><b>8.0</b><span>B.Tech CGPA</span></div>
+</div>
+
+<main>
+<!-- Summary -->
+<section id="summary">
+<h2><small>About</small>Summary</h2>
+<div class="card"><p>Entry-level IT professional with 1+ year of experience in system monitoring, incident analysis, backup administration and client reporting. Comfortable across IT operations, data analysis and system support roles, with hands-on skills in SQL, Excel, Power BI, Commvault and Python. Quick learner looking to contribute to a stable, process-driven team.</p></div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+<h2><small>What I use</small>Skills</h2>
+<div class="grid">
+<div class="card"><h3>Data Analysis</h3><div class="tags"><span class="tag">SQL</span><span class="tag">Excel</span><span class="tag">Statistics</span></div></div>
+<div class="card"><h3>Visualization</h3><div class="tags"><span class="tag">Power BI (DAX, Power Query, Data Modeling)</span></div></div>
+<div class="card"><h3>Professional Skills</h3><div class="tags"><span class="tag">Data Interpretation</span><span class="tag">Root Cause Analysis</span><span class="tag">Documentation</span><span class="tag">Client Communication</span><span class="tag">SLA Management</span><span class="tag">Incident Analysis</span><span class="tag">Problem Solving</span></div></div>
+<div class="card"><h3>Tools &amp; Technologies</h3><div class="tags"><span class="tag">Visual Studio Code (VS Code)</span><span class="tag">PyCharm</span><span class="tag">Git</span><span class="tag">GitHub</span></div></div>
+</div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+<h2><small>Work</small>Projects</h2>
+<div class="grid">
+<div class="card"><h3>Retail Sales Analysis</h3><div class="meta">MySQL &amp; Power BI</div>
+<ul><li>Analysed a retail sales dataset using MySQL by writing SQL queries (select, join, group by, order by) to identify sales trends and top-performing products.</li>
+<li>Created an interactive Power BI dashboard with KPI cards, charts and slicers to visualize sales, profit and regional performance.</li></ul></div>
+<div class="card"><h3>Employee Attrition Analysis</h3><div class="meta">Excel, MySQL, Power BI</div>
+<ul><li>Performed SQL analysis on employee data to uncover attrition patterns and workforce trends.</li>
+<li>Built a Power BI dashboard featuring KPIs, bar charts and slicers for employee distribution and attrition analysis.</li></ul></div>
+</div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+<h2><small>Career</small>Experience</h2>
+<div class="timeline">
+<div class="card"><h3>Backup Administrator, Data Protection (Commvault Platform)</h3><div class="meta">Sify Digital Services &bull; May 2023 – Jul 2024</div>
+<ul><li>Analysed backup and restore job data across 50+ enterprise client environments to monitor performance, track SLA compliance and flag anomalies.</li>
+<li>Investigated 15+ failure incidents weekly through log and root-cause analysis, collaborating with senior engineers and application teams to reduce repeat issues.</li>
+<li>Validated backup policies, job configurations and retention rules against compliance requirements, documenting exceptions and corrective actions.</li>
+<li>Handled data restore requests for files, applications and databases within SLA timelines, maintaining detailed incident documentation.</li></ul></div>
+<div class="card"><h3>Freelance</h3><div class="meta">Besant Technologies &bull; August 2024 – Present</div>
+<ul><li>Assisted with data cleaning, SQL querying and dashboard creation using Excel, MySQL and Power BI.</li>
+<li>Delivered data reports and visualizations based on requirements.</li></ul></div>
+</div>
+</section>
+
+<!-- Education -->
+<section id="education">
+<h2><small>Study</small>Education</h2>
+<div class="card"><h3>Bachelor of Technology in Information Technology</h3><div class="meta">Velammal Institute of Technology, Chennai, India &bull; Aug 2019 – Jun 2023</div><p>CGPA: 8.0</p></div>
+</section>
+
+<!-- Certifications -->
+<section id="certifications">
+<h2><small>Learning</small>Certifications</h2>
+<div class="card"><ul>
+<li>Google Data Analytics Professional Certificate, Coursera <span class="badge">In Progress</span></li>
+<li>AWS Cloud Practitioner with hands-on exposure to essential AWS services.</li></ul></div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+<div class="contact">
+<h2 style="margin-bottom:0"><small>Say hello</small>Contact</h2>
+<div class="cta">
+<a class="btn main" href="mailto:ranjithrgsoftware@gmail.com">ranjithrgsoftware@gmail.com</a>
+<a class="btn" href="tel:+917200110678">+91 7200110678</a>
+</div>
+</div>
+</section>
+</main>
+<footer>&copy; Ranjith R G</footer>
+</body>
+</html>
